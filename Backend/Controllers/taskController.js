@@ -1,7 +1,6 @@
 const Task = require("../models/Task");
 
-// @route   POST /api/tasks
-// @access  Admin only
+
 const createTask = async (req, res) => {
   const { title, description, assignedTo, status } = req.body;
 
@@ -21,8 +20,7 @@ const createTask = async (req, res) => {
   }
 };
 
-// @route   GET /api/tasks
-// @access  Admin = all tasks | Employee = own tasks
+
 const getTasks = async (req, res) => {
   try {
     const filter =
@@ -39,8 +37,7 @@ const getTasks = async (req, res) => {
   }
 };
 
-// @route   GET /api/tasks/:id
-// @access  Private
+
 const getTaskById = async (req, res) => {
   try {
     const task = await Task.findById(req.params.id)
@@ -49,7 +46,7 @@ const getTaskById = async (req, res) => {
 
     if (!task) return res.status(404).json({ message: "Task not found" });
 
-    // Employee can only view their own tasks
+    
     if (
       req.user.role === "employee" &&
       task.assignedTo._id.toString() !== req.user._id.toString()
@@ -63,21 +60,18 @@ const getTaskById = async (req, res) => {
   }
 };
 
-// @route   PUT /api/tasks/:id
-// @access  Admin = full update | Employee = status only
 const updateTask = async (req, res) => {
   try {
     const task = await Task.findById(req.params.id);
     if (!task) return res.status(404).json({ message: "Task not found" });
 
     if (req.user.role === "employee") {
-      // Employee can only update status of their assigned task
+      
       if (task.assignedTo.toString() !== req.user._id.toString()) {
         return res.status(403).json({ message: "Access denied" });
       }
       task.status = req.body.status || task.status;
     } else {
-      // Admin can update everything
       task.title = req.body.title || task.title;
       task.description = req.body.description || task.description;
       task.status = req.body.status || task.status;
@@ -92,8 +86,6 @@ const updateTask = async (req, res) => {
   }
 };
 
-// @route   DELETE /api/tasks/:id
-// @access  Admin only
 const deleteTask = async (req, res) => {
   try {
     const task = await Task.findByIdAndDelete(req.params.id);

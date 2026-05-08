@@ -13,8 +13,8 @@ const taskSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["Pending", "In Progress", "Completed"],
-      default: "Pending",
+      enum: ["Todo", "In Progress", "Completed"],
+      default: "Todo",
     },
     assignedTo: {
       type: mongoose.Schema.Types.ObjectId,

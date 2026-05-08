@@ -1,7 +1,5 @@
 const User = require("../models/User");
 
-// @route   GET /api/users
-// @access  Admin only
 const getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password").sort({ createdAt: -1 });
@@ -11,8 +9,6 @@ const getAllUsers = async (req, res) => {
   }
 };
 
-// @route   GET /api/users/:id
-// @access  Admin only
 const getUserById = async (req, res) => {
   try {
     const user = await User.findById(req.params.id).select("-password");
@@ -23,8 +19,6 @@ const getUserById = async (req, res) => {
   }
 };
 
-// @route   DELETE /api/users/:id
-// @access  Admin only
 const deleteUser = async (req, res) => {
   try {
     const user = await User.findByIdAndDelete(req.params.id);

@@ -10,8 +10,6 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-
-// ADD THESE — catches hidden crashes
 process.on("uncaughtException", (err) => {
   console.log("CRASH:", err.message);
   console.log(err.stack);
